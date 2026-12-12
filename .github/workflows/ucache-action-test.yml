@@ -35,6 +35,11 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+    env:
+      # Stable, cacheable location for the uv-managed interpreter:
+      # the restored .venv's bin/python symlink points into it, so
+      # restoring .venv without the interpreter leaves a broken venv.
+      UV_PYTHON_INSTALL_DIR: ${{ runner.temp }}/uv-python-dir
     steps:
       - uses: actions/checkout@v7
         with:
@@ -52,6 +57,7 @@ jobs:
           path: |
             .venv
             ~/.cache/uv
+            ${{ runner.temp }}/uv-python-dir
 
       - name: Install dependencies (only on a cache miss)
         if: steps.ucache.outputs.cache-hit != 'true'
@@ -68,6 +74,7 @@ jobs:
           path: |
             .venv
             ~/.cache/uv
+            ${{ runner.temp }}/uv-python-dir
 
       # Fork PRs get a read-only cache token: the save above degrades
       # to a warning there, so the delete/restore proof only runs
@@ -92,6 +99,7 @@ jobs:
           path: |
             .venv
             ~/.cache/uv
+            ${{ runner.temp }}/uv-python-dir
 
       - name: Verify restored environment
         if: >-
