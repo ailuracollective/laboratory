@@ -1,0 +1,60 @@
+# Dependent verification of ucache cache reuse across workflows:
+# when "ucache action test" completes successfully on the default
+# branch, this workflow restores the exact entry it saved (same
+# key/files/paths) and proves a hit by running pytest straight from
+# the restored environment — no uv sync, no downloads. Manual
+# dispatch runs the same proof on demand.
+name: ucache cache reuse
+
+"on":
+  workflow_run:
+    workflows: ["ucache action test"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ucache-cache-reuse-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
+
+jobs:
+  reuse:
+    name: reuse cache saved by ucache action test
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Restore environment saved by the dependent workflow
+        id: ucache
+        uses: ailuracollective/ucache@v0.1.0
+        with:
+          key: test-bots-uv
+          files: |
+            pyproject.toml
+            uv.lock
+          path: |
+            .venv
+            ~/.cache/uv
+            ${{ runner.temp }}/uv-python-dir
+
+      - name: Verify cache hit from the first workflow
+        shell: bash
+        run: |
+          if [ "${{ steps.ucache.outputs.cache-hit }}" != "true" ]; then
+            echo "::error::expected a hit on the entry saved by 'ucache action test' (status: ${{ steps.ucache.outputs.status }})"
+            exit 1
+          fi
+          test -x .venv/bin/pytest
+          echo "UCACHE_REUSE_OK cache-key=${{ steps.ucache.outputs.cache-key }}"
+
+      - name: Run tests from the restored environment
+        run: .venv/bin/pytest -q
