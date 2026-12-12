@@ -2,6 +2,7 @@
 # restore (miss) -> uv sync -> save -> delete .venv -> restore (hit)
 # -> run pytest from the restored environment. Triggers only when
 # this file or the fingerprint inputs change, plus manual dispatch.
+# A second push here proves the entry saved by the previous run is reused (hit).
 name: ucache action test
 
 "on":
