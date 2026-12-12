@@ -99,6 +99,7 @@ git push origin main
 │   ├── runner.py
 │   └── utils.py
 ├── pyproject.toml                         # Configuración del proyecto (uv + hatchling)
+├── ucache.toml                            # Cachés ucache por componente (entrada: env)
 ├── release-please-config.json             # Config de release-please
 └── .release-please-manifest.json          # Versión actual (se actualiza automáticamente)
 ```
