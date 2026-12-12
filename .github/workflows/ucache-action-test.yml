@@ -35,12 +35,14 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-    env:
+    steps:
       # Stable, cacheable location for the uv-managed interpreter:
       # the restored .venv's bin/python symlink points into it, so
       # restoring .venv without the interpreter leaves a broken venv.
-      UV_PYTHON_INSTALL_DIR: ${{ runner.temp }}/uv-python-dir
-    steps:
+      # (Job-level env cannot use the runner context, hence GITHUB_ENV.)
+      - name: Pin uv python directory
+        shell: bash
+        run: echo "UV_PYTHON_INSTALL_DIR=${{ runner.temp }}/uv-python-dir" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
