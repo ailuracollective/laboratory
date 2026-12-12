@@ -1,0 +1,112 @@
+# End-to-end verification of the ucache actions against this repo:
+# restore (miss) -> uv sync -> save -> delete .venv -> restore (hit)
+# -> run pytest from the restored environment. Triggers only when
+# this file or the fingerprint inputs change, plus manual dispatch.
+name: ucache action test
+
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ucache-action-test.yml"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".python-version"
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - ".github/workflows/ucache-action-test.yml"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".python-version"
+
+permissions: {}
+
+concurrency:
+  group: ucache-action-test-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ucache-action:
+    name: ucache action end-to-end
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Restore environment (expect miss or hit)
+        id: ucache
+        uses: ailuracollective/ucache@v0.1.0
+        with:
+          key: test-bots-uv
+          files: |
+            pyproject.toml
+            uv.lock
+          path: |
+            .venv
+            ~/.cache/uv
+
+      - name: Install dependencies (only on a cache miss)
+        if: steps.ucache.outputs.cache-hit != 'true'
+        run: uv sync --locked --extra dev
+
+      - name: Save environment (only on a cache miss)
+        if: steps.ucache.outputs.cache-hit != 'true'
+        uses: ailuracollective/ucache/save@v0.1.0
+        with:
+          key: test-bots-uv
+          files: |
+            pyproject.toml
+            uv.lock
+          path: |
+            .venv
+            ~/.cache/uv
+
+      # Fork PRs get a read-only cache token: the save above degrades
+      # to a warning there, so the delete/restore proof only runs
+      # when the head branch belongs to this repository.
+      - name: Remove restored environment
+        if: >-
+          github.event_name != 'pull_request' ||
+          github.event.pull_request.head.repo.full_name == github.repository
+        run: rm -rf .venv
+
+      - name: Restore again (expect hit)
+        id: ucache2
+        if: >-
+          github.event_name != 'pull_request' ||
+          github.event.pull_request.head.repo.full_name == github.repository
+        uses: ailuracollective/ucache@v0.1.0
+        with:
+          key: test-bots-uv
+          files: |
+            pyproject.toml
+            uv.lock
+          path: |
+            .venv
+            ~/.cache/uv
+
+      - name: Verify restored environment
+        if: >-
+          github.event_name != 'pull_request' ||
+          github.event.pull_request.head.repo.full_name == github.repository
+        shell: bash
+        run: |
+          if [ "${{ steps.ucache2.outputs.cache-hit }}" != "true" ]; then
+            echo "::error::second restore did not hit (status: ${{ steps.ucache2.outputs.status }})"
+            exit 1
+          fi
+          test -x .venv/bin/pytest
+          echo "UCACHE_SMOKE_OK cache-key=${{ steps.ucache2.outputs.cache-key }}"
+
+      - name: Run tests from the restored environment
+        if: >-
+          github.event_name != 'pull_request' ||
+          github.event.pull_request.head.repo.full_name == github.repository
+        run: .venv/bin/pytest -q
