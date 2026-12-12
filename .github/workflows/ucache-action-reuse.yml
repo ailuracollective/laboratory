@@ -37,14 +37,8 @@ jobs:
         id: ucache
         uses: ailuracollective/ucache@v0.1.0
         with:
-          key: test-bots-uv
-          files: |
-            pyproject.toml
-            uv.lock
-          path: |
-            .venv
-            ~/.cache/uv
-            ${{ runner.temp }}/uv-python-dir
+          config: ucache.toml
+          cache: env
 
       - name: Verify cache hit from the first workflow
         shell: bash

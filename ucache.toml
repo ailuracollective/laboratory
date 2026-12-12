@@ -1,0 +1,7 @@
+version = 1
+
+[[cache]]
+name = "env"
+key = "test-bots-uv"
+files = ["pyproject.toml", "uv.lock"]
+paths = [".venv", "~/.cache/uv", "~/.local/share/uv/python"]

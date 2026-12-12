@@ -13,6 +13,7 @@ name: ucache action test
       - ".github/workflows/ucache-action-test.yml"
       - "pyproject.toml"
       - "uv.lock"
+      - "ucache.toml"
       - ".python-version"
   pull_request:
     types: [opened, synchronize, reopened]
@@ -20,6 +21,7 @@ name: ucache action test
       - ".github/workflows/ucache-action-test.yml"
       - "pyproject.toml"
       - "uv.lock"
+      - "ucache.toml"
       - ".python-version"
 
 permissions: {}
@@ -36,30 +38,25 @@ jobs:
     permissions:
       contents: read
     steps:
-      # Stable, cacheable location for the uv-managed interpreter:
-      # the restored .venv's bin/python symlink points into it, so
-      # restoring .venv without the interpreter leaves a broken venv.
-      # (Job-level env cannot use the runner context, hence GITHUB_ENV.)
-      - name: Pin uv python directory
-        shell: bash
-        run: echo "UV_PYTHON_INSTALL_DIR=${{ runner.temp }}/uv-python-dir" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v7
+      # Stable, cacheable location for the uv-managed interpreter:
+      # the restored .venv's bin/python symlink points into it, so
+      # restoring .venv without the interpreter leaves a broken venv.
+      # Pinned after setup-uv (which would otherwise point it at the
+      # ephemeral runner-temp dir). Matches paths in ucache.toml.
+      - name: Pin uv python directory
+        shell: bash
+        run: echo "UV_PYTHON_INSTALL_DIR=$HOME/.local/share/uv/python" >> "$GITHUB_ENV"
 
       - name: Restore environment (expect miss or hit)
         id: ucache
         uses: ailuracollective/ucache@v0.1.0
         with:
-          key: test-bots-uv
-          files: |
-            pyproject.toml
-            uv.lock
-          path: |
-            .venv
-            ~/.cache/uv
-            ${{ runner.temp }}/uv-python-dir
+          config: ucache.toml
+          cache: env
 
       - name: Install dependencies (only on a cache miss)
         if: steps.ucache.outputs.cache-hit != 'true'
@@ -69,14 +66,8 @@ jobs:
         if: steps.ucache.outputs.cache-hit != 'true'
         uses: ailuracollective/ucache/save@v0.1.0
         with:
-          key: test-bots-uv
-          files: |
-            pyproject.toml
-            uv.lock
-          path: |
-            .venv
-            ~/.cache/uv
-            ${{ runner.temp }}/uv-python-dir
+          config: ucache.toml
+          cache: env
 
       # Fork PRs get a read-only cache token: the save above degrades
       # to a warning there, so the delete/restore proof only runs
@@ -94,14 +85,8 @@ jobs:
           github.event.pull_request.head.repo.full_name == github.repository
         uses: ailuracollective/ucache@v0.1.0
         with:
-          key: test-bots-uv
-          files: |
-            pyproject.toml
-            uv.lock
-          path: |
-            .venv
-            ~/.cache/uv
-            ${{ runner.temp }}/uv-python-dir
+          config: ucache.toml
+          cache: env
 
       - name: Verify restored environment
         if: >-
