@@ -1,117 +1,50 @@
 ---
-# Shared GitHub Labels — keep this file synchronized across projects.
+# Project-specific labels for test_bots.
 #
-# A manifest, not workflow input: GitHub does not read it, and editing it changes no remote.
-# Each repository holds its own copy; edits here do not propagate.
+# The organization set is canonical and lives in ailuracollective/standards.
+# .github/workflows/labels.yml fetches it by URL and merges this file over it by
+# name (case-insensitive): a project entry replaces matching fields of the
+# standard entry, not the whole entry.
 #
-# Remote inventory contains the 27 core labels plus existing legacy labels.
-# Legacy labels are intentionally retained; this manifest does not delete them.
-#
-# Quote every color: unquoted, a resolver may read it as a number (`yq` turns `000000`
-# into 0).
-#
-# `type/*` has five members, deliberately without `type/breaking-change`.
+# Keep the `ai:` family here: it describes this project's automation state and
+# is not part of the organization's shared label set.
 
-- name: "type/bug"
-  color: "D73A4A"
-  description: "Something is not working as expected."
+# The `:` separator is the organization convention. Keep the old `/` names as
+# aliases so existing issue and pull request associations survive the rename.
+- name: type:task
+  aliases: ["type/task"]
 
-- name: "type/feature"
-  color: "0075CA"
-  description: "A new capability or user-facing functionality."
+- name: status:ready
+  aliases: ["status/ready"]
 
-- name: "type/improvement"
-  color: "A2EEEF"
-  description: "An improvement to existing functionality."
-
-- name: "type/task"
-  color: "7057FF"
-  description: "A defined piece of work that does not represent a feature or bug."
-
-- name: "type/documentation"
-  color: "0075CA"
-  description: "Changes or additions to documentation."
-
-- name: "status/blocked"
-  color: "E4E669"
-  description: "Work cannot proceed because an external dependency or decision is blocking it."
-
-- name: "status/needs-review"
-  color: "5319E7"
-  description: "The issue or proposed solution requires review before proceeding."
-
-- name: "status/ready"
-  color: "0E8A16"
-  description: "The issue is sufficiently defined and ready to be worked on."
-
-- name: "status/in-progress"
-  color: "1D76DB"
-  description: "Work on this issue is currently in progress."
-
-- name: "status/waiting"
+- name: ai:queued
   color: "CFD3D7"
-  description: "Work is waiting for information, feedback, approval, or another action."
+  description: "Accepted work awaiting execution, including scheduled retries."
 
-- name: "scope/frontend"
-  color: "BFDADC"
-  description: "Primarily affects the frontend or client-side application."
-
-- name: "scope/backend"
-  color: "D4C5F9"
-  description: "Primarily affects backend application logic or services."
-
-- name: "scope/api"
-  color: "C5DEF5"
-  description: "Primarily affects an API or integration contract."
-
-- name: "scope/database"
-  color: "FEF2C0"
-  description: "Primarily affects database structure, queries, migrations, or data."
-
-- name: "scope/devops"
+- name: ai:processing
   color: "1D76DB"
-  description: "Primarily affects deployment, infrastructure, CI, or development tooling."
+  description: "Active execution."
 
-- name: "scope/testing"
+- name: ai:waiting
   color: "FBCA04"
-  description: "Primarily affects automated or manual testing."
+  description: "Waiting for an external condition without human intervention."
 
-- name: "scope/security"
+- name: ai:blocked
   color: "B60205"
-  description: "Primarily affects application or infrastructure security."
+  description: "An unmet prerequisite prevents progress."
 
-- name: "scope/documentation"
-  color: "0075CA"
-  description: "Primarily affects documentation or project guidance."
+- name: ai:needs-input
+  color: "D93F0B"
+  description: "Human information or a decision is required."
 
-- name: "meta/dependency"
-  color: "0366D6"
-  description: "Related to a dependency update, dependency issue, or external package."
+- name: ai:failed
+  color: "B60205"
+  description: "Unsuccessful terminal outcome with no automatic retry pending."
 
-- name: "meta/duplicate"
-  color: "CFD3D7"
-  description: "This issue duplicates another issue."
+- name: ai:cancelled
+  color: "6E7781"
+  description: "Confirmed cancellation."
 
-- name: "meta/good-first-issue"
-  color: "7057FF"
-  description: "A suitable issue for someone contributing to the project for the first time."
-
-- name: "meta/help-wanted"
-  color: "008672"
-  description: "Additional community or contributor assistance is welcome."
-
-- name: "meta/wontfix"
-  color: "FFFFFF"
-  description: "The issue will not be addressed as part of the project."
-
-- name: "github_actions"
-  color: "000000"
-  description: "Pull requests that update GitHub Actions code."
-
-- name: "release/pending"
-  color: "675300"
-  description: "Release PR pending merge."
-
-- name: "release/tagged"
-  color: "73e6ae"
-  description: "Already included in a tagged release."
+- name: ai:completed
+  color: "0E8A16"
+  description: "Successful automated work, independent of merge or issue closure."
