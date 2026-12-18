@@ -9,14 +9,6 @@
 # Keep the `ai:` family here: it describes this project's automation state and
 # is not part of the organization's shared label set.
 
-# The `:` separator is the organization convention. Keep the old `/` names as
-# aliases so existing issue and pull request associations survive the rename.
-- name: type:task
-  aliases: ["type/task"]
-
-- name: status:ready
-  aliases: ["status/ready"]
-
 - name: ai:queued
   color: "CFD3D7"
   description: "Accepted work awaiting execution, including scheduled retries."
