@@ -41,6 +41,9 @@ Link these; do not restate them:
   `.release-please-manifest.json` are generated; do not edit them by hand.
 - Stack: Python 3.12 managed with uv. `src/test_bots/` holds the package, `tests/` the
   automated tests, and `pyproject.toml` the metadata and tool configuration.
+- Context: never read `uv.lock`, `.git/` or caches as context; scope searches with `rg`.
+- Cross-file: a label named in a template or in `policy.yml` must exist in the synced
+  label set (the standards set plus `.github/labels.yml`).
 - Commands:
   - `uv sync --extra dev` installs dependencies.
   - `uv run test-bots` runs the CLI.
