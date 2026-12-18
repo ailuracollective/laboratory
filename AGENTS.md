@@ -51,11 +51,11 @@ Link these; do not restate them:
     `uv run pytest`.
 - Documentation: user-facing setup, commands and behavior live in `README.md`; update it
   in the same change.
-- Pull requests: branches are lowercase `<github-username>/<type>/<description>`; titles
-  are Conventional Commits (`type: description`); the body follows the template for the
-  title type and references the issue (`Closes #N`); apply exactly one `type:*` label.
-  Open as a draft and mark it ready for review to run CI.
-- References: `README.md`, `pyproject.toml`, `.github/workflows/`.
+- Issues and pull requests: the procedures in
+  [.agents/skills/issue-writing/SKILL.md](.agents/skills/issue-writing/SKILL.md) and
+  [.agents/skills/pr-writing/SKILL.md](.agents/skills/pr-writing/SKILL.md) own titles,
+  templates, labels and review steps; follow them instead of restating them here.
+- References: `README.md`, `pyproject.toml`, `.github/workflows/`, `.agents/skills/`.
 
 ## Completion requirements
 
