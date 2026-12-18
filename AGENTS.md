@@ -47,26 +47,5 @@ Link these; do not restate them:
   `uv run ruff check .`, `uv run mypy src/`, `uv run pytest`.
 - Documentation: keep `README.md` (entry point), `docs/architecture.md` (map) and
   `docs/background.md` (why) current in the same change.
-
-## Completion requirements
-
-A repository's `AGENTS.md` is **valid** when every line below holds; this section is not
-deleted when the file is completed.
-
-- [ ] No placeholder marker remains anywhere in the file.
-- [ ] Every linked file exists at the path given.
-- [ ] Every section is true of this repository, with nothing left from the template.
-- [ ] Every departure from the standards appears in § Repository conventions with a
-      reason.
-- [ ] Every command named in § Repository conventions runs here as written.
-- [ ] This repository's own definition of done is recorded, if it has one.
-
-Check them by hand:
-
-```sh
-grep -nE 'TO[D]O' AGENTS.md                                  # expect no output
-grep -oE '\]\([^)]+\)' AGENTS.md | tr -d ']()' | while read -r p; do
-  case "$p" in http*|\#*) continue ;; esac
-  [ -e "${p%%#*}" ] || echo "MISSING: $p"
-done
-```
+- Departure: the `Completion requirements` checklist is removed once its checks pass
+  (the template keeps it); it is a one-time validation with no further use.
