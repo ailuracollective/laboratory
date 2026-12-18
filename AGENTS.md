@@ -45,8 +45,8 @@ Link these; do not restate them:
   label set (the standards set plus `.github/labels.yml`).
 - Commands: `uv sync --extra dev`; `uv run test-bots`; checks: `uv run ruff format --check .`,
   `uv run ruff check .`, `uv run mypy src/`, `uv run pytest`.
-- Documentation: keep `README.md`, the user-facing entry point, current in the same
-  change.
+- Documentation: keep `README.md` (entry point), `docs/architecture.md` (map) and
+  `docs/background.md` (why) current in the same change.
 
 ## Completion requirements
 

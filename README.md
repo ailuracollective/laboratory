@@ -12,13 +12,12 @@ uv run test-bots      # ejecuta el CLI
 
 ## Dónde mirar
 
-- [AGENTS.md](AGENTS.md) — reglas para agentes y contribuidores: checks, PRs y convenciones.
+- [AGENTS.md](AGENTS.md) — reglas para agentes y contribuidores.
+- [docs/architecture.md](docs/architecture.md) — mapa del repo y de la automatización.
+- [docs/background.md](docs/background.md) — por qué está armado así.
 - [.github/workflows/](.github/workflows/) — CI, policy, release-please y ucache.
-- [src/test_bots/](src/test_bots/) — código del paquete (`config`, `runner`, `utils`, CLI).
-- [pyproject.toml](pyproject.toml) — dependencias, entry point y configuración de herramientas.
-- [release-please-config.json](release-please-config.json) y
-  [.release-please-manifest.json](.release-please-manifest.json) — configuración y versión
-  de release.
+- [src/test_bots/](src/test_bots/) — código del paquete.
+- [pyproject.toml](pyproject.toml) — dependencias, entry point y herramientas.
 
 ## Qué no hace este repositorio
 
