@@ -16,12 +16,15 @@ jobs:
 
   pull-request-policy:
     name: Pull request policy
-    # Same exemption: the checks cannot be satisfied by a generated changelog.
+    # Both automated pull requests cannot satisfy the checks: a generated
+    # changelog has no typed title, and a standards sync has no linked issue.
+    # Exempt by head ref, never by actor.
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.state == 'open' &&
       github.event.pull_request.draft == false &&
-      !startsWith(github.event.pull_request.head.ref, 'release-please--branches--')
+      !startsWith(github.event.pull_request.head.ref, 'release-please--branches--') &&
+      !startsWith(github.event.pull_request.head.ref, 'standards/sync')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

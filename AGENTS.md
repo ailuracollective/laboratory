@@ -31,6 +31,8 @@ Link these; do not restate them:
 - [.github/workflows/policy.yml](.github/workflows/policy.yml) — the gate.
 - [.github/workflows/ci.yml](.github/workflows/ci.yml) — this repository's checks.
 - [.github/workflows/release-please.yml](.github/workflows/release-please.yml) — releases.
+- [.github/workflows/standard-sync.yml](.github/workflows/standard-sync.yml) — keeps the
+  standard copies current.
 - [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/),
   [.github/PULL_REQUEST_TEMPLATE/](.github/PULL_REQUEST_TEMPLATE/) — the standard
   artifacts.
@@ -43,6 +45,9 @@ Link these; do not restate them:
 - Context: never read `uv.lock`, `.git/` or caches as context; scope searches with `rg`.
 - Cross-file: a label named in a template or in `policy.yml` must exist in the synced
   label set (the standards set plus `.github/labels.yml`).
+- Standard sync: `.github/workflows/standard-sync.yml` copies the shared
+  files and opens a draft PR; reconcile `policy.yml` inputs and this file by
+  hand.
 - Commands: `uv sync --extra dev`; `uv run test-bots`; checks: `uv run ruff format --check .`,
   `uv run ruff check .`, `uv run mypy src/`, `uv run pytest`.
 - Documentation: keep `README.md` (entry point), `docs/architecture.md` (map) and
