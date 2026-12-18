@@ -37,21 +37,16 @@ Link these; do not restate them:
 
 ## Repository conventions
 
-- Scope: this file covers the whole repository. `CHANGELOG.md` and
-  `.release-please-manifest.json` are generated; do not edit them by hand.
-- Stack: Python 3.12 managed with uv. `src/test_bots/` holds the package, `tests/` the
-  automated tests, and `pyproject.toml` the metadata and tool configuration.
+- Scope: `CHANGELOG.md` and `.release-please-manifest.json` are generated; do not edit
+  them by hand.
+- Stack: Python 3.12 with uv; `src/test_bots/` is the package, `tests/` its tests.
 - Context: never read `uv.lock`, `.git/` or caches as context; scope searches with `rg`.
 - Cross-file: a label named in a template or in `policy.yml` must exist in the synced
   label set (the standards set plus `.github/labels.yml`).
-- Commands:
-  - `uv sync --extra dev` installs dependencies.
-  - `uv run test-bots` runs the CLI.
-  - Checks: `uv run ruff format --check .`, `uv run ruff check .`, `uv run mypy src/`,
-    `uv run pytest`.
-- Documentation: user-facing setup, commands and behavior live in `README.md`; update it
-  in the same change.
-- References: `README.md`, `pyproject.toml`, `.github/workflows/`.
+- Commands: `uv sync --extra dev`; `uv run test-bots`; checks: `uv run ruff format --check .`,
+  `uv run ruff check .`, `uv run mypy src/`, `uv run pytest`.
+- Documentation: keep `README.md`, the user-facing entry point, current in the same
+  change.
 
 ## Completion requirements
 
