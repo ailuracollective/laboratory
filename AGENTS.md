@@ -51,11 +51,7 @@ Link these; do not restate them:
     `uv run pytest`.
 - Documentation: user-facing setup, commands and behavior live in `README.md`; update it
   in the same change.
-- Issues and pull requests: the procedures in
-  [.agents/skills/issue-writing/SKILL.md](.agents/skills/issue-writing/SKILL.md) and
-  [.agents/skills/pr-writing/SKILL.md](.agents/skills/pr-writing/SKILL.md) own titles,
-  templates, labels and review steps; follow them instead of restating them here.
-- References: `README.md`, `pyproject.toml`, `.github/workflows/`, `.agents/skills/`.
+- References: `README.md`, `pyproject.toml`, `.github/workflows/`.
 
 ## Completion requirements
 
