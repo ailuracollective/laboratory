@@ -1,4 +1,6 @@
 {
+  "label": "release:pending",
+  "release-label": "release:tagged",
   "packages": {
     ".": {
       "release-type": "python",
