@@ -47,5 +47,3 @@ Link these; do not restate them:
   `uv run ruff check .`, `uv run mypy src/`, `uv run pytest`.
 - Documentation: keep `README.md` (entry point), `docs/architecture.md` (map) and
   `docs/background.md` (why) current in the same change.
-- Departure: the `Completion requirements` checklist is removed once its checks pass
-  (the template keeps it); it is a one-time validation with no further use.
