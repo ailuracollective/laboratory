@@ -44,7 +44,7 @@ concurrency:
 env:
   STANDARDS_REPOSITORY: ailuracollective/standards
   # TODO: pin to a tag or commit once one carries the sync tooling.
-  STANDARDS_REF: main
+  STANDARDS_REF: 6239b1f
   # Opt-in artifacts already installed here. ci-workflow and release-workflow
   # are repository-specific and deliberately left out.
   STANDARDS_OPT_IN: "skill-issue-writing,skill-pr-writing"
