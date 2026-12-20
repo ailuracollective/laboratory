@@ -9,6 +9,10 @@
 # Keep the `ai:` family here: it describes this project's automation state and
 # is not part of the organization's shared label set.
 
+- name: experimental
+  color: "FBCA04"
+  description: "Exploratory work in this experimentation repository; it may change or be discarded."
+
 - name: ai:queued
   color: "CFD3D7"
   description: "Accepted work awaiting execution, including scheduled retries."
