@@ -1,6 +1,11 @@
 ---
 name: pr-writing
-description: Write a GitHub pull request that follows the ailuracollective standard. Use when opening, editing, or reviewing a pull request.
+description: Write a GitHub pull request that follows the ailuracollective standard.
+when_to_use: Use when opening, editing, or reviewing a pull request.
+license: MIT
+compatibility: Requires the GitHub CLI (gh); without it, ask the developer to open or edit the pull request.
+metadata:
+  author: Ailura
 ---
 
 # Write a pull request
@@ -9,51 +14,46 @@ Changes land through a pull request, not a direct push to the default branch.
 
 ## 1. Prepare the branch and title
 
-- Branch: `<type>/<description>`, all lowercase. The type is the PR title type;
-  never use `breaking-change` as a branch type, use the type of the underlying change.
-- Title: Conventional Commits, `<type>: <summary>`, 15-72 characters. The allowed
-  types are the template filenames in `.github/PULL_REQUEST_TEMPLATE/`, minus the
-  default form.
-- Reference the primary issue with `Closes #N`; it must carry `status:ready`. Use
-  `Refs #N` only for additional references.
+- Branch `<type>/<description>`, all lowercase. The type is the title type; never use
+  `breaking-change` as a branch type, use the type of the underlying change.
+- Title Conventional Commits, `<type>: <summary>`, 15-72 characters. The allowed types
+  are `title-types` in `policy.yml` (the template filenames minus the default form); do
+  not invent markers such as `!`.
+- A change that breaks compatibility uses `breaking-change` as the title type, whatever
+  the underlying type; the branch keeps the underlying type.
+- Reference the primary issue with `Closes #N`; `Refs #N` only for additional references.
+  Before marking the pull request ready, confirm the issue carries `status:ready`, and
+  never apply that label yourself.
 
 ## 2. Resolve the template from the title
 
-The body template comes from the title type, not from the label:
-`.github/PULL_REQUEST_TEMPLATE/<type>.md`, with
-`PULL_REQUEST_TEMPLATE.md` as the fallback.
-
-Keep every `##` heading of that template in the body. The common headings are
-`## Summary` and `## Verification`; `## Risk / compatibility` appears only when the
-template carries it. A heading the template carries is required even when the section
-is optional.
+The body template comes from the title type, not the label:
+`.github/PULL_REQUEST_TEMPLATE/<type>.md`, with `PULL_REQUEST_TEMPLATE.md` as fallback.
 
 ## 3. Fill the body
 
-- `## Summary`: what changed and why, in the imperative, as a short list when it helps.
-  Reference the primary issue with `Closes #N` (`Refs #N` for additional references);
-  there is no separate linked-issue heading.
-- `## Verification`: evidence that the acceptance criteria hold, not a claim: a command
-  and its result, or what you inspected and saw. When it applies, give before and after
-  (the failing output and the passing one). Name only checks CI does not already run,
-  and never a command the repository cannot run.
-- Risk and type-specific sections: fill every heading the template carries, with the
-  evidence it asks for, even when the answer is "none". For risk, say whether the change
-  is a one-way door (hard to reverse) or a two-way one, and its blast radius.
+No H1 in the body: sections at `##`, subsections at `###`.
+
+- `## Summary`: what changed and why, in the imperative, as a short list when it helps,
+  with no separate linked-issue heading.
+- `## Verification`: evidence that the acceptance criteria hold, not a claim: the command
+  and its result, or what you inspected and saw. Give before and after when it applies.
+  Name only checks CI does not already run, and never a command the repository cannot run.
+- Risk and type-specific sections: fill every heading the template carries, even to say
+  "none". For risk, say whether the change is a one-way door and its blast radius.
 
 ## 4. Label and open
 
-- Exactly one `type:*` label, decided by the title type: `type:feature` for `feat`,
-  `type:bug` for `fix`, `type:documentation` for `docs`, and `type:task` for every
-  other type. `breaking-change` is the exception: it maps to none.
-- Open the pull request as a draft.
-- Update documentation when public behavior or configuration changed.
+- Exactly one `type:*` from the title type: `type:feature` for `feat`, `type:bug` for
+  `fix`, `type:documentation` for `docs`, `type:task` for the rest; `breaking-change` maps
+  to none.
+- Additional label families the repository defines are additive: apply them alongside
+  `type:*`, never instead of it.
+- Open as a draft, and update documentation when public behavior or configuration changed.
 
 ## 5. Before marking ready
 
-- Re-read the remote metadata: title, template headings, label and linked issue.
-- Confirm every applicable check on the current head SHA. Do not report completion
-  with a failed, missing or pending check, or a skip without an explicit policy
-  exception.
-- Do not apply the maintainer approval label yourself, and do not merge without
-  explicit authorization.
+- Re-read the remote metadata (title, headings, label, linked issue) and confirm every
+  applicable check on the head SHA: no failed, missing, pending or unjustified skip.
+- Do not apply the maintainer approval label yourself, and do not merge without explicit
+  authorization.
