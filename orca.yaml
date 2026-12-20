@@ -1,0 +1,28 @@
+---
+scripts:
+  setup: |
+    codegraph init -y "$ORCA_WORKTREE_PATH"
+    uv sync --extra dev
+  archive: |-
+    worktree="$(git -C "$ORCA_WORKTREE_PATH" rev-parse --show-toplevel)"
+    main="$(git -C "$ORCA_WORKTREE_PATH" worktree list --porcelain | sed -n 's/^worktree //p' | head -n 1)"
+    branch="$(git -C "$ORCA_WORKTREE_PATH" branch --show-current)"
+    if [ -n "$worktree" ] && [ "$worktree" != "$main" ]; then
+      if [ -n "$(git -C "$worktree" status --porcelain)" ]; then
+        echo "cannot archive a dirty worktree: $worktree" >&2
+        git -C "$worktree" status --short >&2
+        exit 1
+      fi
+      cd "$main" || { echo "cannot enter primary checkout: $main" >&2; exit 1; }
+      git worktree remove --force "$worktree" || { echo "cannot remove worktree: $worktree" >&2; exit 1; }
+      case "$branch" in
+        ""|main|master|develop) ;;
+        # GitHub squash-merges, so -d refuses even merged work. Drop the branch
+        # once its remote is gone (the pull request was merged or closed).
+        *) if git rev-parse --verify --quiet "refs/remotes/origin/$branch" >/dev/null; then
+             git branch -d "$branch" || echo "branch kept (not fully merged): $branch" >&2
+           else
+             git branch -D "$branch"
+           fi ;;
+      esac
+    fi
