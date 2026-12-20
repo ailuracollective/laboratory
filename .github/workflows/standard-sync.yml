@@ -50,9 +50,9 @@ concurrency:
 env:
   STANDARDS_REPOSITORY: ailuracollective/standards
   STANDARDS_REF: ${{ vars.STANDARDS_REF || 'main' }}
-  # Opt-in artifacts already installed here. ci-workflow and release-workflow
-  # are repository-specific and deliberately left out.
-  STANDARDS_OPT_IN: "skill-issue-writing,skill-pr-writing"
+  # Experimentation repository: take every opt-in artifact. Reconciled ones
+  # (ci.yml, release.yml, standard-sync.yml) are copied once and merged by hand.
+  STANDARDS_OPT_IN: "all"
   SYNC_BRANCH: standards/sync
 
 jobs:
