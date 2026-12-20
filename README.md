@@ -5,9 +5,9 @@ Estado: experimental (`0.1.0`)
 
 > [!WARNING]
 > Este repositorio es un banco de experimentos de herramientas, no un servicio ni un bot
-> en producción. Aquí se prueban uv, release-please, ucache, GitHub Actions, labels y la
-> sincronización de estándares: workflows, configuración y contenido pueden cambiar o
-> romperse sin aviso. El sync de estándares sigue a propósito la rama `main` de
+> en producción. Aquí se prueban herramientas, workflows y automatizaciones: configuración
+> y contenido pueden cambiar o romperse sin aviso. El sync de estándares sigue a propósito
+> la rama `main` de
 > [ailuracollective/standards](https://github.com/ailuracollective/standards), no una
 > release estable.
 
