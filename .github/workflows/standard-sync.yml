@@ -11,17 +11,23 @@ name: Sync standards
 # that touch the standard files it only runs the drift check, read-only.
 #
 # REPO OWNER:
-# - STANDARDS_REF follows `main` here: this experimentation repository tracks
-#   the standard's main branch, not a release. The repository variable is set
-#   to `main` and the fallback below is `main` too. A branch moves, so expect
-#   drift between syncs; set the variable to a tag or full commit SHA to pin,
-#   or to `latest-release` for the newest published release.
+# - This workflow is managed by the sync it runs: keep per-repository settings
+#   in repository variables, not in this file.
+# - STANDARDS_REF defaults to `latest-release`: the newest published release,
+#   resolved at run time. Set the STANDARDS_REF repository variable to pin a
+#   tag or full commit SHA instead. A branch name is allowed but moves, and a
+#   release must exist for `latest-release` to resolve.
 # - Create the AILURA_SYNC_TOKEN secret: a dedicated account's PAT with
-#   contents and pull-requests write. A pull request opened with GITHUB_TOKEN
-#   does not trigger CI.
-# - Set STANDARDS_OPT_IN to the opt-in artifacts already installed, if any
-#   (comma-separated, e.g. "ci-workflow,skill-pr-writing"). Empty copies the
-#   core set only and never installs a new opt-in.
+#   contents and pull-requests write, plus the `workflow` scope (classic PAT) or
+#   the Workflows write permission (fine-grained) to push workflow changes.
+#   GitHub only skips that permission when the workflow version already exists
+#   on another branch. A pull request opened with GITHUB_TOKEN does not
+#   trigger CI.
+# - Set the STANDARDS_OPT_IN repository variable to the opt-in artifacts
+#   already installed, if any (comma-separated, e.g.
+#   "standard-sync-workflow,ci-workflow,skill-pr-writing"). Include
+#   standard-sync-workflow so this workflow keeps updating itself. Unset copies
+#   the core set only and never installs a new opt-in.
 # - The policy gate is written for human pull requests, and this one has no
 #   linked issue. Exempt the `standards/sync` head ref the way release pull
 #   requests are exempted, or merge it with the bypass you use for automation.
@@ -29,15 +35,20 @@ name: Sync standards
 "on":
   pull_request:
     paths:
+      - .ailura/standards/**
+      - templates/**
       - .github/ISSUE_TEMPLATE/**
       - .github/PULL_REQUEST_TEMPLATE/**
+      - .github/dependabot.yml
       - .github/workflows/ci.yml
       - .github/workflows/policy.yml
+      - .github/workflows/triage.yml
       - .github/workflows/labels.yml
       - .github/workflows/release.yml
       - .github/workflows/standard-sync.yml
       - .agents/**
       - AGENTS.md
+      - AGENTS.template.md
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
@@ -49,10 +60,8 @@ concurrency:
 
 env:
   STANDARDS_REPOSITORY: ailuracollective/standards
-  STANDARDS_REF: ${{ vars.STANDARDS_REF || 'main' }}
-  # Experimentation repository: take every opt-in artifact. Reconciled ones
-  # (ci.yml, release.yml, standard-sync.yml) are copied once and merged by hand.
-  STANDARDS_OPT_IN: "all"
+  STANDARDS_REF: ${{ vars.STANDARDS_REF || 'latest-release' }}
+  STANDARDS_OPT_IN: ${{ vars.STANDARDS_OPT_IN || '' }}
   SYNC_BRANCH: standards/sync
 
 jobs:
@@ -99,12 +108,12 @@ jobs:
       contents: read
     steps:
       - name: Check out this repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
 
       - name: Check out the standards
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           repository: ${{ env.STANDARDS_REPOSITORY }}
           ref: ${{ needs.resolve.outputs.ref }}
@@ -136,12 +145,12 @@ jobs:
       contents: read
     steps:
       - name: Check out this repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
 
       - name: Check out the standards
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           repository: ${{ env.STANDARDS_REPOSITORY }}
           ref: ${{ needs.resolve.outputs.ref }}
