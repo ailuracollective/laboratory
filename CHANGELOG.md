@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.1.1](https://github.com/ailuracollective/laboratory/compare/v0.1.0...v0.1.1) (2026-12-20)
+
+
+### Features
+
+* add farewell helper ([8f5a0cd](https://github.com/ailuracollective/laboratory/commit/8f5a0cdd7217f0131d29749fe4333144d3c20499))
+* add farewell helper ([442af51](https://github.com/ailuracollective/laboratory/commit/442af51a6931eaf6dcc981e086e59e93d7e8997d))
+* **utils:** add ping helper ([e0c822c](https://github.com/ailuracollective/laboratory/commit/e0c822cfb944148486e59b841491f112530943ce))
+* **utils:** add ping helper ([b1f4012](https://github.com/ailuracollective/laboratory/commit/b1f4012be4dca3390c03ce87f412fa47cbbf6075))
+
+
+### Reverts
+
+* let the sync workflow install the opt-in artifacts ([12d3840](https://github.com/ailuracollective/laboratory/commit/12d3840926405dd95478eec96a6b597099e9e908))
+
+
+### Documentation
+
+* keep the experimental warning tool-agnostic ([aa7fea3](https://github.com/ailuracollective/laboratory/commit/aa7fea373357496b570c1bebce4f45be64b4b02a))
+
 ## 0.1.0 (2026-10-10)
 
 
